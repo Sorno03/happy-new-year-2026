@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2026 ❤️ Poulami</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    canvas.bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+    }
+    canvas.fx {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+    }
+    header {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 3.2rem); margin-bottom: 14px;
+    }
+    .name {
+      font-size: clamp(1.2rem, 4vw, 1.6rem); margin-bottom: 16px; color: #ffd1dc;
+    }
+    header p { font-size: clamp(1rem, 3vw, 1.2rem); max-width: 720px; line-height: 1.8; }
+    section { padding: 60px 20px; max-width: 1100px; margin: auto; }
+    .countdown { display: flex; justify-content: center; gap: 12px; margin: 36px 0; flex-wrap: wrap; }
+    .time { background: rgba(255,255,255,0.15); padding: 14px 18px; border-radius: 14px; min-width: 80px; }
+    .time h2 { font-size: 1.4rem; }
+    .note { background: rgba(255,255,255,0.15); border-radius: 20px; padding: 34px; backdrop-filter: blur(10px); line-height: 1.9; font-size: 1.05rem; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 36px; }
+    .gallery img { width: 100%; height: 260px; object-fit: cover; border-radius: 20px; }
+    .secret { text-align: center; margin-top: 36px; font-size: 1.1rem; cursor: pointer; color: #ffd1dc; }
+    .hidden-message { display: none; margin-top: 18px; text-align: center; font-size: 1.2rem; }
+    footer { text-align: center; padding: 28px 15px; font-size: 0.9rem; opacity: 0.9; }
+  </style>
+</head>
+<body>
+
+<canvas class="bg" id="heartCanvas"></canvas>
+<canvas class="fx" id="fireCanvas"></canvas>
+
+<audio id="music" loop>
+  <source src="./xDu_Haatey_Mutho_Bhorey.mp3" type="audio/mpeg">
+</audio>
+<script>
+  document.addEventListener('click', () => {
+    const music = document.getElementById('music');
+    if (music.paused) {
+      music.play().catch(() => {});
+    }
+  }, { once: true });
+</script>
+
+<header>
+  <div>
+    <h1>Happy New Year 2026 ❤️</h1>
+    <div class="name">For Poulami (Polo • Sontu • Kuttis)</div>
+    <p>Another year, another chapter of us. Scroll slowly… this page is made only for you 💖</p>
+
+    <div class="countdown">
+      <div class="time"><h2 id="days">0</h2><p>Days</p></div>
+      <div class="time"><h2 id="hours">0</h2><p>Hours</p></div>
+      <div class="time"><h2 id="minutes">0</h2><p>Minutes</p></div>
+      <div class="time"><h2 id="seconds">0</h2><p>Seconds</p></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="note">
+    <p>
+      Happy New Year 2026, my love ❤️<br><br>
+      As this new year begins, all I wish for is us—just the way we are, always together.
+      Thank you for filling my life with your love, care, and warmth. Starting another year
+      with you by my side feels like the greatest blessing.<br><br>
+      In 2026, I want to spend more time with you, create countless memories, explore new places,
+      laugh harder, and enjoy every little moment we share. No matter what comes our way,
+      I promise to love you, care for you, and choose us every single day.<br><br>
+      Here’s to more love, more joy, and a beautiful year ahead—with you, always 💫💞
+    </p>
+  </div>
+
+  <div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+    <img src="photo4.jpg">
+  </div>
+
+  <div class="secret" onclick="reveal()">💌 Tap here, I have something just for you</div>
+  <div class="hidden-message" id="hidden">Poulami — my Polo, my Sontu, my Kuttis — you are my today, my tomorrow, and every New Year after this ❤️</div>
+</section>
+
+<footer>
+  Made with infinite love ❤️ | 2026
+</footer>
+
+<script>
+  // Canvas setup (FIXED ORDER)
+  const bg = document.getElementById('heartCanvas');
+  const fx = document.getElementById('fireCanvas');
+  const bctx = bg.getContext('2d');
+  const fctx = fx.getContext('2d');
+
+  function resize() {
+    bg.width = innerWidth; bg.height = innerHeight;
+    fx.width = innerWidth; fx.height = innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Countdown & fireworks trigger
+  const target = new Date('January 1, 2026 00:00:00').getTime();
+  let fireworksOn = false;
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = target - now;
+    document.getElementById('days').innerText = Math.max(0, Math.floor(diff / (1000*60*60*24)));
+    document.getElementById('hours').innerText = Math.max(0, Math.floor((diff / (1000*60*60)) % 24));
+    document.getElementById('minutes').innerText = Math.max(0, Math.floor((diff / (1000*60)) % 60));
+    document.getElementById('seconds').innerText = Math.max(0, Math.floor((diff / 1000) % 60));
+    if (diff <= 0 && !fireworksOn) { fireworksOn = true; startFireworks(); }
+  }, 1000);
+
+  function reveal(){ document.getElementById('hidden').style.display='block'; }
+
+  // Heart background animation
+  const hearts = Array.from({length: 90}, ()=>({x:Math.random()*bg.width,y:Math.random()*bg.height,s:Math.random()*20+10,v:Math.random()*1+0.5}));
+  function drawHearts(){
+    bctx.clearRect(0,0,bg.width,bg.height);
+    hearts.forEach(h=>{
+      bctx.font = `${h.s}px serif`;
+      bctx.fillText('❤️', h.x, h.y);
+      h.y -= h.v;
+      if(h.y < -20) h.y = bg.height + 20;
+    });
+    requestAnimationFrame(drawHearts);
+  }
+  drawHearts();
+
+  // Fireworks animation
+  let particles = [];
+  function burst(x,y){
+    for(let i=0;i<80;i++){
+      particles.push({x,y, vx:(Math.random()-0.5)*6, vy:(Math.random()-0.5)*6, life:Math.random()*60+40});
+    }
+  }
+  function startFireworks(){ setInterval(()=>burst(Math.random()*fx.width, Math.random()*fx.height*0.6), 700); }
+  function drawFire(){
+    fctx.clearRect(0,0,fx.width,fx.height);
+    particles.forEach(p=>{
+      fctx.fillStyle='rgba(255,200,220,0.8)';
+      fctx.fillRect(p.x,p.y,2,2);
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.03; p.life--;
+    });
+    particles = particles.filter(p=>p.life>0);
+    requestAnimationFrame(drawFire);
+  }
+  drawFire();
+</script>
+
+</body>
+</html>
